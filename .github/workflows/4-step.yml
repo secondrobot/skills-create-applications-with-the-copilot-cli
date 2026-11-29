@@ -84,7 +84,7 @@ jobs:
           vars: |
             step_number: 4
             results_table:
-              - description: "At least 3 issues exist in repository"
+              - description: "At least 2 issues exist in repository"
                 passed: ${{ steps.check-issue-count.outcome == 'success' }}
 
       - name: Fail job if not all checks passed
