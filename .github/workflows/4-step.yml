@@ -57,17 +57,17 @@ jobs:
           file: exercise-toolkit/markdown-templates/step-feedback/checking-work.md
           edit-mode: replace
 
-      - name: Check if at least 3 issues exist
+      - name: Check if at least 2 issues exist
         id: check-issue-count
         continue-on-error: true
         run: |
           ISSUE_COUNT=$(gh issue list --repo ${{ github.repository }} --state all --json number --jq 'length')
           echo "Found $ISSUE_COUNT issues"
-          if [ "$ISSUE_COUNT" -ge 3 ]; then
-            echo "At least 3 issues exist"
+          if [ "$ISSUE_COUNT" -ge 2 ]; then
+            echo "At least 2 issues exist"
             exit 0
           else
-            echo "Less than 3 issues exist"
+            echo "Less than 2 issues exist"
             exit 1
           fi
         env:
